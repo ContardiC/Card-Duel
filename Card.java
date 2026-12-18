@@ -2,7 +2,7 @@ class Card {
     private String name;
     private int attack;
     private String element;
-
+    
     public Card(String name, int attack, String element) {
         this.name = name;
         if (attack < 1 || attack > 100) {
@@ -12,7 +12,7 @@ class Card {
         }
         this.element = element;
     }
-
+    
     public String getName() {
         return name;
     }
