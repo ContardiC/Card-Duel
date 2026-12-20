@@ -15,8 +15,10 @@ class App {
         int rounds = 5;
         Random random = new Random();
         boolean shouldContinue = true;
-        boolean shouldPlay = false;
+        boolean shouldPlay;
         String anotherRound = "";
+        int player1Score;
+        int player2Score;
         do {
             System.out.println("---> Benvenuto in Card Duel <---");
             System.out.println("Nome del primo giocatore: ");
@@ -131,20 +133,47 @@ class App {
 
             // PARTITA
             int i = 0;
+            player1Score = 0;
+            player2Score = 0;
+            shouldPlay = true;
             do {
                 System.out.println(" ||| Round " + (i + 1) + " |||");
-                System.out.println(deck1.getCard);
 
-                System.out.println("Giocare un altro round ? Si No");
-                try {
-                    anotherRound = key.readLine();
-                } catch (IOException e) {
-                    e.printStackTrace();
+                if (deck1.getCard(i).getAttack() > deck2.getCard(i).getAttack()) {
+                    player1Score++;
+                    System.out.println("---> " + player1Name + " vince il round ");
+                } else if (deck1.getCard(i).getAttack() < deck2.getCard(i).getAttack()) {
+                    System.out.println("---> " + player2Name + " vince il round ");
+                    player2Score++;
                 }
-                if (anotherRound.toLowerCase().equals("no")) {
-                    shouldPlay = false;
+                // Carte giocate
+                System.out.println("=== Deck 1 Card " + (i + 1) + " " + player1Name);
+                System.out.println(deck1.getCard(i));
+                System.out.println("=== Deck 2 Card " + (i + 1) + " " + player2Name);
+                System.out.println(deck2.getCard(i));
+                if (i < 4) {
+                    System.out.println("Giocare un altro round ? Si No");
+                    try {
+                        anotherRound = key.readLine();
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    }
+                    if (anotherRound.toLowerCase().equals("no")) {
+                        shouldPlay = false;
+                    }
                 }
+
+                i++;
             } while (shouldPlay && i < 5);
+            if (player1Score > player2Score) {
+                System.out.println("+++ " + player1Name + " vince la partita con: " + player1Score + " punti");
+            } else if (player2Score > player1Score) {
+                System.out.println("+++ " + player2Name + " vince la partita con: " + player2Score + " punti");
+            } else {
+                System.out.println("+++ Pareggio con: " + player2Score + " punti");
+
+            }
+
             System.out.println("Vuoi fare un'altra partita ? Si No");
             try {
                 answer = key.readLine();
@@ -156,6 +185,7 @@ class App {
                 shouldContinue = false;
                 e.printStackTrace();
             }
+
         } while (shouldContinue);
     }
 }
