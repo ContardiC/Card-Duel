@@ -39,6 +39,13 @@ class Deck {
         return drawn;
     }
 
+    public Card getCard(int index) {
+        if (index < numberOfCards) {
+            return cards[index];
+        }
+        return null;
+    }
+
     public double getAverageAttack() {
         if (numberOfCards == 0) {
             return 0.0;

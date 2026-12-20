@@ -15,6 +15,8 @@ class App {
         int rounds = 5;
         Random random = new Random();
         boolean shouldContinue = true;
+        boolean shouldPlay = false;
+        String anotherRound = "";
         do {
             System.out.println("---> Benvenuto in Card Duel <---");
             System.out.println("Nome del primo giocatore: ");
@@ -128,10 +130,21 @@ class App {
             System.out.printf("Attacco medio: %.2f%n", deck2.getAverageAttack());
 
             // PARTITA
-            for (int i = 0; i < 5; i++) {
+            int i = 0;
+            do {
                 System.out.println(" ||| Round " + (i + 1) + " |||");
-                // TODO: Giocare i round
-            }
+                System.out.println(deck1.getCard);
+
+                System.out.println("Giocare un altro round ? Si No");
+                try {
+                    anotherRound = key.readLine();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+                if (anotherRound.toLowerCase().equals("no")) {
+                    shouldPlay = false;
+                }
+            } while (shouldPlay && i < 5);
             System.out.println("Vuoi fare un'altra partita ? Si No");
             try {
                 answer = key.readLine();
