@@ -162,7 +162,6 @@ class App {
                         shouldPlay = false;
                     }
                 }
-
                 i++;
             } while (shouldPlay && i < 5);
             if (player1Score > player2Score) {

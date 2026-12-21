@@ -40,7 +40,7 @@ class Deck {
     }
 
     public Card getCard(int index) {
-        if (index < numberOfCards) {
+        if (index < numberOfCards || index < 0) {
             return cards[index];
         }
         return null;
