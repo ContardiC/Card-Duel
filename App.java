@@ -7,12 +7,15 @@ class App {
     public static void main(String[] args) {
         InputStreamReader in = new InputStreamReader(System.in);
         BufferedReader key = new BufferedReader(in);
+
         String player1Name = "Gino";
         String player2Name = "Nino";
 
         String answer;
+
         int deckSize = 5;
         int rounds = 5;
+
         Random random = new Random();
         boolean shouldContinue = true;
         boolean shouldPlay;
@@ -158,9 +161,9 @@ class App {
                     } catch (IOException e) {
                         e.printStackTrace();
                     }
-                    if (anotherRound.toLowerCase().equals("no")) {
-                        shouldPlay = false;
-                    }
+
+                    shouldPlay = anotherRound.toLowerCase().equals("no");
+
                 }
                 i++;
             } while (shouldPlay && i < 5);

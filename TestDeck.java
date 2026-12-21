@@ -84,7 +84,7 @@ class TestDeck {
 
         System.out.println("=== Deck 1 (casuale) ===");
         deck1.printDeck();
-        System.out.println("toString: " + deck1);
+        System.out.println("toString: " + deck1.toString());
         System.out.println("Carte nel mazzo: " + deck1.getNumberOfCards());
         System.out.printf("Attacco medio: %.2f%n", deck1.getAverageAttack());
 

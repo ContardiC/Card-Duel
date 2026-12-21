@@ -40,7 +40,7 @@ class Deck {
     }
 
     public Card getCard(int index) {
-        if (index < numberOfCards || index < 0) {
+        if (0 <= index && index < numberOfCards) {
             return cards[index];
         }
         return null;
@@ -60,10 +60,10 @@ class Deck {
     public void printDeck() {
         if (numberOfCards == 0) {
             System.out.println("Il mazzo è vuoto.");
-            return;
-        }
-        for (int i = 0; i < numberOfCards; i++) {
-            System.out.println((i + 1) + ". " + cards[i]);
+        } else {
+            for (int i = 0; i < numberOfCards; i++) {
+                System.out.println((i + 1) + ". " + cards[i]);
+            }
         }
     }
 
@@ -71,7 +71,7 @@ class Deck {
     public String toString() {
         StringBuilder sb = new StringBuilder("Deck [numberOfCards=" + numberOfCards + ", cards=[");
         for (int i = 0; i < numberOfCards; i++) {
-            sb.append(cards[i]);
+            sb.append(cards[i].toString());
             if (i < numberOfCards - 1) {
                 sb.append(", ");
             }
